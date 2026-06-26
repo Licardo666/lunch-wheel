@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff3f5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="午饭转盘">
+  <title>今天中午吃什么转盘</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="hero" aria-label="午餐转盘">
+      <p class="eyebrow">今天也要好好吃饭</p>
+      <h1>今天中午吃什么转盘</h1>
+      <p class="subtitle">选择困难的时候，就把午饭交给温柔的小转盘。</p>
+
+      <div class="wheel-card">
+        <div class="wheel-wrap">
+          <div class="pointer" aria-hidden="true"></div>
+          <canvas id="wheelCanvas" width="760" height="760" aria-label="午餐选项转盘"></canvas>
+          <button id="spinBtn" class="spin-btn" type="button">开始转动</button>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <button id="editBtn" class="soft-btn" type="button">编辑菜单</button>
+        <button id="resetBtn" class="soft-btn" type="button">恢复默认</button>
+      </div>
+    </section>
+
+    <section id="editorPanel" class="editor-panel" aria-label="编辑菜单" hidden>
+      <div class="panel-head">
+        <div>
+          <p class="panel-kicker">午餐候选</p>
+          <h2>编辑菜单</h2>
+        </div>
+        <button id="closeEditorBtn" class="icon-btn" type="button" aria-label="关闭编辑菜单">×</button>
+      </div>
+
+      <form id="addForm" class="add-form">
+        <input id="foodInput" type="text" maxlength="12" placeholder="新增一个午餐选项" autocomplete="off">
+        <button type="submit">加入</button>
+      </form>
+
+      <p class="tip">至少保留 2 个选项，刷新页面也会记住你改过的菜单。</p>
+      <div id="menuList" class="menu-list"></div>
+    </section>
+
+    <section id="resultModal" class="modal" aria-label="午餐结果" hidden>
+      <div class="modal-backdrop" data-close="true"></div>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+        <p class="modal-kicker">转盘决定啦</p>
+        <h2 id="resultTitle">今天中午吃：<span id="resultFood">麻辣烫</span>！</h2>
+        <p id="surpriseText" class="surprise-text">好好吃饭，不许随便糊弄自己。</p>
+        <div class="modal-actions">
+          <button id="spinAgainBtn" class="primary-btn" type="button">重新转一次</button>
+          <button id="closeModalBtn" class="soft-btn" type="button">就吃这个</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
